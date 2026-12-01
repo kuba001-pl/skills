@@ -83,12 +83,10 @@ else it decides and lists in the report so you can override it.
   review fixes may grow a change by at most half (or 50 lines).
 - **Real findings only.** Refactors, extra tests, rare edge cases, and
   feature ideas become follow-ups, not code.
-- **Cross-model review.** Claude and GPT review each other, and `council`
-  also includes Gemini 4 Neon (the only Gemini or Google model allowed,
-  skipped if unavailable, with findings double-verified). The newest
-  available GPT Sol model and Gemini 4 Neon always run at `high`, never
-  lower; Claude runs at `medium` or `high` depending on the task. Nothing
-  runs above `high`.
+- **Two model families.** Claude and Gemini 4 Neon review each other. Never
+  GPT/OpenAI models or other Gemini/Google models. Gemini 4 Neon always runs
+  at `high`, never lower; Claude runs at `medium` or `high` depending on the
+  task. Nothing runs above `high`.
 - **Work folder.** Briefs, plans, and screenshots go in `.agent-work/`, which
   is added to `.git/info/exclude` and never committed.
 
@@ -98,10 +96,9 @@ else it decides and lists in the report so you can override it.
 - Node.js for `ui-polish`'s UI check (it installs Playwright and axe-core
   into `~/.cache/ui-polish-check` on first use), and `python3` for
   `babysit-pr`'s watcher outside T3 Code.
-- Both model families for `review-loop` and `council`: the other family's
-  CLI (Codex CLI from Claude Code, or Claude Code from Codex), or T3 Code's
-  delegates. Without one, they fall back to a fresh agent of your own model
-  and label the result `same-provider`.
+- Both model families for `review-loop` and `council`: T3 Code's delegates
+  or the other family's CLI. Without one, they fall back to a fresh agent of
+  your own model and label the result `same-provider`.
 
 ## Configure
 
@@ -110,8 +107,8 @@ skills keeps them:
 
 ```markdown
 ## Skills config
-- council members: Claude Opus, newest available GPT Sol model, Gemini 4 Neon
-- review-loop reviewer: newest available GPT Sol model
+- council members: Claude Opus, Gemini 4 Neon, Gemini 4 Neon
+- review-loop reviewer: Gemini 4 Neon
 - council budget: 3 rounds
 ```
 

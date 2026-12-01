@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Use when the user says "review loop", "second opinion", or "get a second opinion". The other model family (GPT if you are Claude, Claude if you are GPT) reviews a change, plan, or decision, usually in 3 rounds or fewer, and only real findings get fixed.
+description: Use when the user says "review loop", "second opinion", or "get a second opinion". The other model family (Gemini 4 Neon if you are Claude, Claude if you are Gemini 4 Neon) reviews a change, plan, or decision, usually in 3 rounds or fewer, and only real findings get fixed.
 ---
 
 # Review Loop
@@ -9,7 +9,7 @@ A different model family catches what yours misses. Make the smallest changes
 that answer real findings, and push back on everything else.
 
 - **Code change** (default): the loop below.
-- **Review only** ("what does GPT think?"): round 1, then report each finding
+- **Review only** ("what does Gemini 4 Neon think?"): round 1, then report each finding
   with your own verdict. Change nothing.
 - **Plan, design, or decision** ("Tauri or Electron?"): the decision brief,
   at most 2 rounds. Report both positions and your recommendation.
@@ -26,25 +26,23 @@ Reply: VERDICT: AGREE or DISAGREE / Against: / Missing: / Recommendation:
 ## Reviewer
 
 - The model the user's `CLAUDE.md` or `AGENTS.md` names, otherwise the other
-  family's flagship: newest available GPT Sol model if you are Claude,
-  Claude Opus if you are GPT.
-- Never Gemini or any other Google model, even when it is the only other
-  model offered.
-- Reasoning effort: the newest available GPT Sol model always runs at
-  `high`, never lower. A Claude reviewer may use `medium` for small,
-  low-risk changes (copy, style, docs, a Small job) and for rounds that
-  only check fixes, and `high` otherwise. Never `xhigh`, `max`, or anything
-  above `high`.
+  family's flagship: Gemini 4 Neon if you are Claude, Claude Opus if you are
+  Gemini 4 Neon.
+- Never GPT/OpenAI models, or any Gemini or Google model other than Gemini 4
+  Neon, even when it is the only other model offered.
+- Reasoning effort: Gemini 4 Neon always runs at `high`, never lower. A
+  Claude reviewer may use `medium` for small, low-risk changes (copy, style,
+  docs, a Small job) and for rounds that only check fixes, and `high`
+  otherwise. Never `xhigh`, `max`, or anything above `high`.
 - T3 Code: resolve the model with `orchestrator_capabilities`, then a new
   `delegate_task` every round (`role: "review"`). Set the effort option it
-  lists (`reasoningEffort` for Codex, `effort` for Claude) to that level in
-  `target.options`; defaults can be `low`. Follow the `next` instruction
-  the result returns (completion wakes you); do not poll `task_status`.
-  Never use thread tools for review.
+  lists (`effort` for Claude, or the listed effort option for Gemini 4 Neon)
+  to that level in `target.options`; defaults can be `low`. Follow the
+  `next` instruction the result returns (completion wakes you); do not poll
+  `task_status`. Never use thread tools for review.
 - Elsewhere: the other family's CLI, read-only, with the model and effort
-  set, for example `codex exec -m <model> -c model_reasoning_effort=high
-  --sandbox read-only "<brief>" </dev/null` (an open stdin hangs it), or
-  `claude -p --model <model> "<brief>"` from Codex.
+  set, for example `claude -p --model <model> "<brief>"` for Claude or the
+  equivalent read-only CLI invocation for Gemini 4 Neon.
 - Other family unreachable: a fresh subagent of your own model, labeled
   `same-provider` in the ledger and report.
 
