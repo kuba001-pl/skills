@@ -32,6 +32,13 @@ opens nothing.
 | `write-spec` | "write a spec", "spec it" | Turns a request into testable acceptance criteria, a quality bar, and a stack decision, with the important questions asked in one batch. |
 | `prove-it` | "prove it", "show me it works" | Runs the real app, drives the real flows, screenshots each screen and state, measures performance, and reports what passed. |
 
+**Think and split work**
+
+| Skill | Say | What it does |
+|---|---|---|
+| `in-your-own-words` | "in your own words", "say it back" | Restates your goal and the problem behind it, so you can catch a misunderstanding before work starts. |
+| `swarm` | "swarm", "swarm this" | Splits a job across parallel workers, or races them on one, and returns one report. Workers run on the same model as the agent you are talking to, each at the effort its slice needs. |
+
 **Review**
 
 | Skill | Say | What it does |
@@ -87,6 +94,9 @@ else it decides and lists in the report so you can override it.
   GPT/OpenAI models or other Gemini/Google models. Gemini 4 Neon always runs
   at `high`, never lower; Claude runs at `medium` or `high` depending on the
   task. Nothing runs above `high`.
+- **Swarms stay on one model.** `swarm` workers use the exact model that
+  launched them (Opus 5.6 swarms with Opus 5.6). Easy slices get less
+  effort, down to `low` on Claude, never a smaller model.
 - **Work folder.** Briefs, plans, and screenshots go in `.agent-work/`, which
   is added to `.git/info/exclude` and never committed.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Swarm"
+  short_description: "Parallel workers on your own model, one report"
+  default_prompt: "Use $swarm to split this across parallel workers on your own model and return one report."
